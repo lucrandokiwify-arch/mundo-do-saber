@@ -1,0 +1,8 @@
+{
+  "name": "mundo-do-saber",
+  "version": "3.2.0",
+  "private": true,
+  "description": "RPG educativo com salas compartilhadas, respostas ao vivo e narração Gemini opcional",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
