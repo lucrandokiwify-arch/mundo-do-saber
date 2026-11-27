@@ -173,7 +173,7 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
   <header class="topbar">
     <div class="brand"><div class="brand-mark">📚</div><div><div class="brand-name">Mundo do Saber</div><div class="brand-sub">Aventura + conhecimento</div></div></div>
     <div class="top-stats">
-      <button class="world-action" id="openTeacher" type="button">👩‍🏫 Sala do professor</button>
+      <button class="world-action" id="openTeacher" type="button" hidden>👩‍🏫 Sala do professor</button>
       <button class="world-action voice-switch" id="voiceToggle" type="button" aria-pressed="true" title="Ativar ou desligar a leitura em voz alta">🔊 Voz ligada</button>
       <select id="voiceModeSelect" class="voice-mode-select" aria-label="Escolher o tipo de narração"><option value="auto">🤖 IA quando disponível</option><option value="browser">🔊 Voz do aparelho</option><option value="ai">✨ Somente voz IA</option></select>
       <button class="world-action" id="openNotebook" type="button">📘 Caderno</button>
@@ -383,7 +383,10 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('Conte os balões. Quantos balões aparecem?', 'Cada balão conta como um.', ['3','4','5'], '4', 'Você contou quatro balões!', 'balloons4'),
         q('Qual figura é o círculo?', 'Observe as três formas.', ['🔺 Triângulo','🟡 Círculo','🟥 Quadrado'], '🟡 Círculo', 'O círculo é redondinho e não tem pontas.', 'shapes'),
         q('Você tem três estrelas e ganha mais uma. Quantas estrelas tem agora?', 'Conte as estrelas depois de juntar mais uma.', ['3','4','5'], '4', 'Três mais uma estrela são quatro.', 'stars4')
-      ],
+      ,
+        q('Você tem duas bananas e ganha mais uma. Quantas bananas tem?', 'Conte: duas e mais uma.', ['2','3','4'], '3', 'Duas bananas mais uma são três.', 'bananas3'),
+        q('Qual número é maior: 4 ou 2?', 'Compare os dois números.', ['2','4','1'], '4', 'Quatro é maior que dois.', 'numbers'),
+        q('Quantos lados tem um triângulo?', 'Observe o formato do triângulo.', ['2','3','4'], '3', 'O triângulo tem três lados.', 'triangle')],
       portuguese: [
         q('Qual destas figuras mostra uma abelha?', 'Observe os desenhos e escolha o nome da abelhinha.', ['🐝 Abelha','🐸 Sapo','🐟 Peixe'], '🐝 Abelha', 'A abelha é o bichinho que visita as flores.', 'bee'),
         q('Qual letra começa a palavra BOLA?', 'Fale devagar: BO-LA. Qual é o primeiro som?', ['A','B','C'], 'B', 'BOLA começa com a letra B.', 'letterB'),
@@ -391,7 +394,10 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('Que animal aparece na figura?', 'Observe as orelhas, o focinho e os bigodes.', ['GATO','PATO','RATO'], 'GATO', 'Isso mesmo! A figura mostra um gatinho.', 'cat'),
         q('Qual palavra combina com GATO e tem som parecido no final?', 'Diga as palavras em voz alta.', ['PATO','MESA','BOLA'], 'PATO', 'GATO e PATO rimam: terminam com um som parecido.', 'rhymeCat'),
         q('Quantas partes falamos na palavra BO-LO?', 'Bata palmas para cada pedacinho: BO / LO.', ['1','2','3'], '2', 'BO-LO tem duas partes faladas, chamadas sílabas.', 'syllables')
-      ],
+      ,
+        q('Qual letra começa a palavra SAPO?', 'Fale: SA-PO. Escute o primeiro som.', ['S','P','A'], 'S', 'SAPO começa com a letra S.', 'letterS'),
+        q('Qual destas palavras é o nome de uma fruta?', 'Escolha o alimento que nasce de uma planta.', ['Maçã','Cadeira','Sapato'], 'Maçã', 'Maçã é o nome de uma fruta.', 'apple'),
+        q('Qual palavra rima com PÃO?', 'Fale as palavras em voz alta.', ['MÃO','CASA','BOLA'], 'MÃO', 'PÃO e MÃO terminam com som parecido.', 'rhyme')],
       science: [
         q('O que a plantinha precisa para crescer?', 'Uma plantinha gosta de receber cuidados.', ['Água e luz do sol','Chocolate','Brinquedos'], 'Água e luz do sol', 'A planta precisa de água, luz e cuidados para crescer.', 'plant'),
         q('Qual animal vive na água?', 'Observe os três animais.', ['🐟 Peixe','🐶 Cachorro','🐦 Passarinho'], '🐟 Peixe', 'O peixe vive na água e nada usando suas nadadeiras.', 'waterAnimals'),
@@ -399,28 +405,40 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('O que ilumina o céu durante o dia?', 'Olhe para o desenho do céu.', ['A Lua','O Sol','Uma estrela cadente'], 'O Sol', 'O Sol ilumina e aquece a Terra durante o dia.', 'sun'),
         q('Qual destes animais consegue voar?', 'Pense em quem bate as asas para voar.', ['🐱 Gato','🐦 Passarinho','🐢 Tartaruga'], '🐦 Passarinho', 'Muitos passarinhos usam as asas para voar.', 'bird'),
         q('Onde devemos colocar uma garrafa plástica vazia para reciclar?', 'Separar o lixo ajuda a cuidar da natureza.', ['No rio','Na lixeira de recicláveis','No jardim'], 'Na lixeira de recicláveis', 'A garrafa pode ser reciclada. Nunca devemos jogá-la no rio ou no jardim.', 'recycle')
-      ],
+      ,
+        q('Qual destes animais bota ovos?', 'Pense em um animal que tem penas.', ['Galinha','Cachorro','Gato'], 'Galinha', 'A galinha bota ovos.', 'hen'),
+        q('Qual parte da planta fica geralmente debaixo da terra?', 'Ela ajuda a planta a pegar água.', ['Raiz','Flor','Folha'], 'Raiz', 'A raiz fica no solo e absorve água.', 'plant'),
+        q('O que devemos fazer antes de comer?', 'Esse hábito ajuda a cuidar da saúde.', ['Lavar as mãos','Pisar na grama','Apagar a luz'], 'Lavar as mãos', 'Lavar as mãos ajuda a retirar sujeiras e micróbios.', 'washHands')],
       history: [
         q('Quem pode contar lembranças de quando era criança?', 'Escute histórias de pessoas da família e da comunidade.', ['Uma pessoa mais velha','Uma nuvem','Uma cadeira'], 'Uma pessoa mais velha', 'As lembranças das pessoas ajudam a conhecer o passado.', 'history'),
         q('Onde podemos encontrar objetos usados antigamente?', 'Um lugar que guarda coisas importantes da história.', ['Museu','Piscina','Mercado'], 'Museu', 'Museus cuidam de objetos e registros do passado.', 'history'),
         q('Uma fotografia antiga mostra o passado ou o futuro?', 'Observe a imagem e pense no tempo.', ['Passado','Futuro','Amanhã'], 'Passado', 'Uma fotografia antiga registra algo que aconteceu antes.', 'history'),
         q('Quem estuda a história das pessoas e dos lugares?', 'Essa pessoa pesquisa o que aconteceu antigamente.', ['Historiador','Bombeiro','Médico'], 'Historiador', 'O historiador pesquisa e conta sobre o passado.', 'history'),
         q('Qual objeto pode ajudar a conhecer como era uma cidade antigamente?', 'Pense em um registro feito com imagem.', ['Fotografia antiga','Sorvete','Bola'], 'Fotografia antiga', 'Fotografias antigas mostram como eram pessoas e lugares.', 'history')
-      ],
+      ,
+        q('O que usamos para registrar uma lembrança em imagem?', 'Pense em algo que pode guardar um momento.', ['Fotografia','Panela','Bola'], 'Fotografia', 'A fotografia registra momentos e ajuda a lembrar do passado.', 'photo'),
+        q('Uma história que aconteceu ontem faz parte do passado ou do futuro?', 'Ontem já aconteceu.', ['Passado','Futuro','Nunca'], 'Passado', 'Ontem faz parte do passado.', 'past'),
+        q('Quem pode ensinar brincadeiras de quando era criança?', 'Converse com pessoas da família e da comunidade.', ['Avós e pessoas mais velhas','Somente brinquedos','Uma árvore'], 'Avós e pessoas mais velhas', 'As pessoas podem compartilhar lembranças e brincadeiras antigas.', 'memories')],
       geography: [
         q('Qual é o planeta onde vivemos?', 'É o planeta azul que aparece nas figuras.', ['Terra','Marte','Júpiter'], 'Terra', 'Nós moramos no planeta Terra.', 'geography'),
         q('O que usamos para encontrar caminhos e lugares?', 'Observe a figura que mostra ruas e regiões.', ['Mapa','Colher','Travesseiro'], 'Mapa', 'Um mapa representa lugares e ajuda a encontrar caminhos.', 'geography'),
         q('Onde encontramos água salgada em grande quantidade?', 'Pense em uma enorme porção de água.', ['Oceano','Deserto','Montanha'], 'Oceano', 'Os oceanos são grandes áreas de água salgada.', 'geography'),
         q('O que a bússola ajuda a descobrir?', 'Ela tem uma agulha que aponta direções.', ['Direções','Sabores','Tamanhos de sapato'], 'Direções', 'A bússola ajuda a encontrar direções.', 'geography'),
         q('Qual lugar tem muitas árvores e animais da natureza?', 'Observe as paisagens verdes.', ['Floresta','Estacionamento','Shopping'], 'Floresta', 'A floresta é um ambiente natural com plantas e animais.', 'geography')
-      ],
+      ,
+        q('Qual destes lugares tem areia e mar?', 'Pense em um lugar onde muitas pessoas vão nadar.', ['Praia','Floresta','Montanha'], 'Praia', 'A praia fica junto ao mar e pode ter areia.', 'beach'),
+        q('O que encontramos no céu em um dia sem nuvens?', 'Olhe para cima durante o dia.', ['Sol','Peixe','Árvore'], 'Sol', 'O Sol ilumina o céu durante o dia.', 'sun'),
+        q('Qual destes é um meio de transporte?', 'Ele ajuda as pessoas a viajar.', ['Ônibus','Colher','Travesseiro'], 'Ônibus', 'O ônibus transporta pessoas de um lugar para outro.', 'bus')],
       english: [
         q('Como diz GATO em inglês?', 'Escute e observe as palavras.', ['CAT','DOG','SUN'], 'CAT', 'CAT significa gato em inglês.', 'english'),
         q('Como diz SOL em inglês?', 'O Sol ilumina o dia.', ['SUN','MOON','BOOK'], 'SUN', 'SUN significa sol em inglês.', 'english'),
         q('Como diz MAÇÃ em inglês?', 'É uma fruta que pode ser vermelha ou verde.', ['APPLE','FISH','CAR'], 'APPLE', 'APPLE significa maçã em inglês.', 'english'),
         q('O que significa BLUE?', 'Pense na cor do céu em um dia bonito.', ['Azul','Verde','Amarelo'], 'Azul', 'BLUE significa azul em inglês.', 'english'),
         q('Como diz OLÁ em inglês?', 'É uma palavra usada para cumprimentar alguém.', ['HELLO','GOODBYE','PLEASE'], 'HELLO', 'HELLO significa olá ou oi em inglês.', 'english')
-      ]
+      ,
+        q('Como diz CACHORRO em inglês?', 'Escolha a palavra em inglês.', ['DOG','CAT','SUN'], 'DOG', 'DOG significa cachorro.', 'dog'),
+        q('Qual palavra em inglês significa VERMELHO?', 'É a cor de muitas maçãs.', ['RED','BLUE','GREEN'], 'RED', 'RED significa vermelho.', 'red'),
+        q('Como diz LIVRO em inglês?', 'É algo que lemos.', ['BOOK','FISH','CAR'], 'BOOK', 'BOOK significa livro.', 'book')]
     },
     '7-9': {
       math: [
@@ -434,7 +452,10 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('Se 30 balas forem divididas igualmente entre 5 crianças, quantas cada uma recebe?',null,['5','6','7','8'],'6','30 ÷ 5 = 6 balas para cada criança.'),
         q('Qual número completa a sequência: 2, 4, 6, 8, ...?',null,['9','10','11','12'],'10','A sequência aumenta de 2 em 2. Depois do 8 vem o 10.'),
         q('Ana tinha 50 figurinhas e deu 27. Quantas sobraram?',null,['21','22','23','24'],'23','50 − 27 = 23 figurinhas.')
-      ],
+      ,
+        q('Quanto é 7 + 8?',null,['14','15','16','17'],'15','7 + 8 = 15.'),
+        q('Uma caixa tem 4 fileiras com 5 lápis em cada. Quantos lápis há?',null,['9','15','20','25'],'20','4 × 5 = 20 lápis.'),
+        q('Qual é a metade de 36?',null,['16','18','20','24'],'18','36 dividido por 2 é 18.')],
       portuguese: [
         q('Leia: “Lia plantou uma semente. Todos os dias, ela colocou água e deixou o vaso perto da janela.” O que Lia plantou?','Lia plantou uma semente. Todos os dias, ela colocou água e deixou o vaso perto da janela.',['Uma árvore adulta','Uma semente','Uma flor de plástico','Uma fruta'],'Uma semente','O texto informa logo no início que Lia plantou uma semente.'),
         q('Qual destas palavras dá nome a um animal?','As palavras que dão nome a pessoas, lugares, objetos e animais são substantivos.',['Correr','Bonito','Passarinho','Rapidamente'],'Passarinho','“Passarinho” é o nome de um animal, portanto é um substantivo.'),
@@ -446,7 +467,10 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('Complete: “O céu está ____.” Qual palavra combina melhor?',null,['azul','correr','mesa','ontem'],'azul','“Azul” é uma característica que pode descrever o céu.'),
         q('Qual sinal usamos no fim de uma frase que demonstra surpresa?',null,['Ponto final (.)','Vírgula (,)','Ponto de exclamação (!)','Dois-pontos (:)'],'Ponto de exclamação (!)','O ponto de exclamação mostra emoção, surpresa ou entusiasmo.'),
         q('Qual é o diminutivo de “casa”?',null,['Casarão','Casinha','Casario','Casal'],'Casinha','“Casinha” é uma forma diminutiva de “casa”.')
-      ],
+      ,
+        q('Qual é o antônimo de “claro”?',null,['Escuro','Brilhante','Iluminado','Luz'],'Escuro','Escuro é o contrário de claro.'),
+        q('Na frase “Marina correu no parque”, qual é o verbo?',null,['Marina','Correu','Parque','No'],'Correu','Correu indica a ação; é o verbo da frase.'),
+        q('Qual palavra está no plural?',null,['Flor','Menino','Casas','Livro'],'Casas','Casas indica mais de uma casa.')],
       science: [
         q('O que uma planta precisa para crescer saudável?',null,['Apenas pedras','Água, luz e nutrientes','Somente vento','Apenas areia seca'],'Água, luz e nutrientes','As plantas precisam de água, luz e nutrientes para se desenvolver.'),
         q('Qual destes animais é um mamífero?',null,['Borboleta','Sapo','Golfinho','Galinha'],'Golfinho','O golfinho é mamífero: respira ar e alimenta seus filhotes com leite.'),
@@ -458,28 +482,40 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('O que acontece com uma poça de água quando seca ao sol?',null,['Vira pedra','Parte da água evapora','Vira areia','Congela'],'Parte da água evapora','O calor favorece a evaporação: a água líquida passa para o estado gasoso.'),
         q('Qual astro ilumina a Terra durante o dia?',null,['A Lua','Marte','O Sol','Saturno'],'O Sol','O Sol é a estrela mais próxima da Terra e é nossa principal fonte natural de luz.'),
         q('Qual atitude ajuda a reduzir o lixo?',null,['Jogar tudo no rio','Queimar plástico','Reutilizar e reciclar materiais','Deixar torneiras abertas'],'Reutilizar e reciclar materiais','Reutilizar objetos e separar recicláveis ajuda a diminuir a quantidade de resíduos.')
-      ],
+      ,
+        q('Qual mudança acontece quando o gelo derrete?',null,['Sólido para líquido','Líquido para gás','Gás para sólido','Líquido para sólido'],'Sólido para líquido','Ao derreter, o gelo passa do estado sólido para o líquido.'),
+        q('Qual órgão usamos para pensar e coordenar o corpo?',null,['Cérebro','Pulmão','Estômago','Pé'],'Cérebro','O cérebro coordena muitas atividades do corpo.'),
+        q('Por que devemos economizar água?',null,['Porque é essencial à vida e pode faltar','Porque não tem utilidade','Para deixar rios secos','Porque só serve para beber'],'Porque é essencial à vida e pode faltar','A água é essencial para pessoas, animais e plantas.')],
       history: [
         q('Qual destas opções é uma fonte histórica?', 'Fontes históricas ajudam a pesquisar acontecimentos do passado.', ['Uma fotografia antiga','Uma previsão do tempo','Uma conta de luz futura','Um desenho sem data'], 'Uma fotografia antiga', 'Fotografias, cartas, objetos e relatos podem ser fontes históricas.', 'history'),
         q('O que a História procura estudar?', null, ['As sociedades e suas mudanças ao longo do tempo','Apenas os planetas','Somente os animais','A previsão das marés'], 'As sociedades e suas mudanças ao longo do tempo', 'A História investiga as experiências humanas no tempo.', 'history'),
         q('Qual povo já vivia nas terras que hoje formam o Brasil antes da chegada dos portugueses?', null, ['Povos indígenas','Vikings','Romanos','Incas da América Central'], 'Povos indígenas', 'Muitos povos indígenas já viviam aqui e tinham culturas e línguas próprias.', 'history'),
         q('Onde são preservados muitos documentos e objetos históricos?', null, ['Museus e arquivos','Apenas supermercados','Estádios','Parques aquáticos'], 'Museus e arquivos', 'Museus e arquivos ajudam a preservar registros importantes.', 'history'),
         q('Uma linha do tempo serve para organizar acontecimentos em qual ordem?', null, ['Cronológica','Alfabética','Por tamanho','Por cor'], 'Cronológica', 'A ordem cronológica organiza acontecimentos do mais antigo ao mais recente.', 'history')
-      ],
+      ,
+        q('O que é uma linha do tempo?',null,['Uma forma de organizar acontecimentos em ordem','Um mapa de estradas','Uma lista de compras','Um desenho de animais'],'Uma forma de organizar acontecimentos em ordem','A linha do tempo organiza fatos conforme quando aconteceram.'),
+        q('Qual destes é um patrimônio cultural?',null,['Uma festa tradicional da comunidade','Uma embalagem descartável','Uma conta de energia','Uma nuvem'],'Uma festa tradicional da comunidade','Festas e tradições podem fazer parte do patrimônio cultural.'),
+        q('Por que é importante preservar documentos antigos?',null,['Para conhecer e estudar o passado','Para apagar a história','Para impedir pesquisas','Para substituir livros novos'],'Para conhecer e estudar o passado','Documentos ajudam a compreender acontecimentos e modos de vida de outras épocas.')],
       geography: [
         q('Qual é a capital do Brasil?', null, ['Brasília','São Paulo','Rio de Janeiro','Salvador'], 'Brasília', 'Brasília é a capital federal do Brasil.', 'geography'),
         q('Qual instrumento mostra direções como norte, sul, leste e oeste?', null, ['Bússola','Termômetro','Relógio','Lupa'], 'Bússola', 'A bússola ajuda na orientação usando os pontos cardeais.', 'geography'),
         q('Qual destas opções é uma paisagem natural?', null, ['Uma cachoeira cercada por mata','Uma avenida cheia de prédios','Um shopping','Uma fábrica'], 'Uma cachoeira cercada por mata', 'Paisagens naturais são formadas principalmente por elementos da natureza.', 'geography'),
         q('O que um mapa político geralmente representa?', null, ['Limites de países, estados e municípios','A temperatura do corpo','O tamanho dos animais','A profundidade de cada rio'], 'Limites de países, estados e municípios', 'Mapas políticos destacam divisões territoriais e seus limites.', 'geography'),
         q('Como chamamos a área do campo com atividades como agricultura e criação de animais?', null, ['Zona rural','Zona industrial','Centro comercial','Zona portuária'], 'Zona rural', 'A zona rural reúne atividades e paisagens ligadas ao campo.', 'geography')
-      ],
+      ,
+        q('Qual é o maior oceano da Terra?',null,['Pacífico','Atlântico','Índico','Ártico'],'Pacífico','O Oceano Pacífico é o maior em área.'),
+        q('O que representa a legenda de um mapa?',null,['O significado dos símbolos','A idade do mapa','A previsão do tempo','O nome do autor apenas'],'O significado dos símbolos','A legenda explica cores e símbolos usados no mapa.'),
+        q('Qual movimento da Terra está relacionado à alternância entre dia e noite?',null,['Rotação','Translação','Erosão','Evaporação'],'Rotação','A rotação da Terra em torno de seu eixo causa dias e noites.')],
       english: [
         q('O que significa GOOD MORNING?', null, ['Bom dia','Boa noite','Até logo','Obrigado'], 'Bom dia', 'GOOD MORNING é uma saudação usada pela manhã.', 'english'),
         q('Qual é o plural correto de CAT?', null, ['CATS','CATES','CATIES','CATT'], 'CATS', 'Em geral, acrescentamos S para formar o plural de muitos substantivos em inglês.', 'english'),
         q('Qual palavra significa VERDE?', null, ['GREEN','BLUE','RED','YELLOW'], 'GREEN', 'GREEN significa verde.', 'english'),
         q('Como se diz CACHORRO em inglês?', null, ['DOG','BIRD','FISH','HORSE'], 'DOG', 'DOG significa cachorro.', 'english'),
         q('O que significa THANK YOU?', null, ['Obrigado ou obrigada','Por favor','Bom dia','Com licença'], 'Obrigado ou obrigada', 'THANK YOU é uma forma educada de agradecer.', 'english')
-      ]
+      ,
+        q('Qual é o significado de HOUSE?',null,['Casa','Escola','Árvore','Janela'],'Casa','HOUSE significa casa.'),
+        q('Qual palavra completa: “I ___ a student.”',null,['am','is','are','be'],'am','Com I usamos am: I am a student.'),
+        q('Como se diz QUARTA-FEIRA em inglês?',null,['Wednesday','Monday','Friday','Sunday'],'Wednesday','Wednesday significa quarta-feira.')]
     },
     '10-12': {
       math: [
@@ -493,7 +529,10 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('Quanto é 7 × 13?',null,['81','84','91','97'],'91','7 × 13 = 7 × (10 + 3) = 70 + 21 = 91.'),
         q('Quanto é 1,2 × 5?',null,['5','6','6,2','7'],'6','1,2 multiplicado por 5 é 6.'),
         q('Quanto é 2/3 de 18?',null,['6','9','12','15'],'12','18 ÷ 3 = 6; 6 × 2 = 12.')
-      ],
+      ,
+        q('Quanto é 25% de 80?',null,['10','15','20','25'],'20','25% é um quarto; 80 ÷ 4 = 20.'),
+        q('Resolva: 3 × (12 − 4).',null,['16','20','24','28'],'24','Primeiro 12 − 4 = 8; depois 3 × 8 = 24.'),
+        q('Uma mochila custa R$ 120 e recebeu desconto de R$ 30. Qual é o preço final?',null,['R$ 80','R$ 90','R$ 100','R$ 110'],'R$ 90','120 − 30 = 90 reais.')],
       portuguese: [
         q('Na frase “O rio cristalino atravessava a floresta”, qual palavra é um adjetivo?','O rio cristalino atravessava a floresta.',['Rio','Atravessava','Cristalino','Floresta'],'Cristalino','“Cristalino” caracteriza o rio; por isso é um adjetivo.'),
         q('Na frase “Os alunos estudaram para a prova”, qual é o verbo?','Os alunos estudaram para a prova.',['Alunos','Estudaram','Prova','Os'],'Estudaram','“Estudaram” indica a ação praticada pelos alunos.'),
@@ -505,7 +544,10 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('Em “Pedro e Ana chegaram cedo”, qual é o sujeito?',null,['Chegaram cedo','Cedo','Pedro e Ana','Ana chegou'],'Pedro e Ana','Pedro e Ana são quem pratica a ação de chegar; formam o sujeito.'),
         q('Qual palavra está escrita corretamente?',null,['Excessão','Eceção','Exceção','Esceção'],'Exceção','A grafia correta é “exceção”, com xc e ç.'),
         q('Qual conectivo indica uma conclusão?',null,['Porém','Entretanto','Portanto','Embora'],'Portanto','“Portanto” é usado para introduzir uma conclusão ou consequência.')
-      ],
+      ,
+        q('Qual é a função de um pronome na frase?',null,['Substituir ou acompanhar um nome','Indicar sempre uma ação','Mostrar apenas uma qualidade','Marcar o fim de todo parágrafo'],'Substituir ou acompanhar um nome','Pronomes podem substituir ou acompanhar substantivos.'),
+        q('Qual alternativa apresenta uma conjunção de oposição?',null,['Mas','Porque','Portanto','Quando'],'Mas','“Mas” liga ideias com sentido de oposição.'),
+        q('Em “As crianças brincavam no pátio”, em que tempo está o verbo?',null,['Pretérito imperfeito','Futuro do presente','Presente','Pretérito perfeito'],'Pretérito imperfeito','“Brincavam” indica uma ação habitual ou em andamento no passado.')],
       science: [
         q('Qual processo permite que plantas produzam seu próprio alimento usando luz?',null,['Respiração','Fotossíntese','Digestão','Fermentação'],'Fotossíntese','Na fotossíntese, plantas usam energia luminosa para produzir açúcares a partir de água e gás carbônico.'),
         q('Qual órgão é responsável por bombear o sangue pelo corpo?',null,['Pulmão','Estômago','Coração','Fígado'],'Coração','O coração funciona como uma bomba que impulsiona o sangue pela circulação.'),
@@ -517,28 +559,40 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
         q('Qual gás as plantas absorvem do ar durante a fotossíntese?',null,['Oxigênio','Gás carbônico','Hélio','Hidrogênio puro'],'Gás carbônico','O gás carbônico (dióxido de carbono) é utilizado na fotossíntese.'),
         q('Qual planeta é conhecido por seus anéis mais visíveis?',null,['Mercúrio','Vênus','Saturno','Terra'],'Saturno','Saturno possui um sistema de anéis muito amplo e brilhante.'),
         q('O que caracteriza uma mistura homogênea?',null,['Apresenta uma única fase visível','Sempre tem duas camadas','Seus componentes são sempre sólidos','Não pode ser líquida'],'Apresenta uma única fase visível','Uma mistura homogênea apresenta aspecto uniforme e uma única fase visível.')
-      ],
+      ,
+        q('Qual gás as plantas absorvem principalmente na fotossíntese?',null,['Gás carbônico','Oxigênio','Hidrogênio puro','Hélio'],'Gás carbônico','Na fotossíntese, as plantas utilizam gás carbônico, água e energia luminosa.'),
+        q('Qual é a principal função dos glóbulos vermelhos?',null,['Transportar oxigênio','Produzir bile','Filtrar a urina','Formar ossos'],'Transportar oxigênio','As hemácias transportam oxigênio pelo sangue.'),
+        q('O que caracteriza uma fonte de energia renovável?',null,['Pode ser reposta naturalmente em escala humana','Acaba sempre após um uso','É feita apenas de plástico','Não produz energia'],'Pode ser reposta naturalmente em escala humana','Sol, vento e água em movimento são exemplos de fontes renováveis.')],
       history: [
         q('Em que ano a expedição de Pedro Álvares Cabral chegou ao território que hoje é o Brasil?', null, ['1500','1492','1822','1889'], '1500', 'A chegada da expedição portuguesa ocorreu em 1500. É importante lembrar que os povos indígenas já habitavam estas terras.', 'history'),
         q('Qual é um exemplo de fonte histórica oral?', null, ['Uma entrevista com uma pessoa que viveu o acontecimento','Uma rocha sem identificação','Uma previsão do tempo','Uma fórmula matemática'], 'Uma entrevista com uma pessoa que viveu o acontecimento', 'Relatos e entrevistas podem registrar memórias e experiências.', 'history'),
         q('O que significa dizer que um documento é uma fonte primária?', null, ['Foi produzido no período estudado ou por alguém ligado diretamente ao fato','É sempre o documento mais antigo do mundo','É uma opinião sem evidências','É uma cópia feita muitos séculos depois'], 'Foi produzido no período estudado ou por alguém ligado diretamente ao fato', 'Fontes primárias têm relação direta com o período ou acontecimento investigado.', 'history'),
         q('Qual acontecimento marcou a Independência do Brasil?', null, ['Rompimento político com Portugal em 1822','A Proclamação da República em 1889','A chegada da família real em 1808','A Constituição de 1988'], 'Rompimento político com Portugal em 1822', 'A Independência foi proclamada em 7 de setembro de 1822.', 'history'),
         q('Por que comparar diferentes fontes históricas é importante?', null, ['Para analisar perspectivas e verificar informações','Para apagar versões diferentes','Para evitar perguntas','Para transformar toda opinião em fato'], 'Para analisar perspectivas e verificar informações', 'A comparação ajuda a perceber diferentes pontos de vista e construir interpretações fundamentadas.', 'history')
-      ],
+      ,
+        q('Qual documento marcou a abolição legal da escravidão no Brasil em 1888?',null,['Lei Áurea','Constituição de 1988','Tratado de Tordesilhas','Lei de Terras'],'Lei Áurea','A Lei Áurea foi assinada em 13 de maio de 1888; a abolição não eliminou as desigualdades sociais.'),
+        q('O que foi a Independência do Brasil, proclamada em 1822?',null,['Rompimento político com Portugal','Início da colonização portuguesa','Abolição da escravidão','Fundação de Brasília'],'Rompimento político com Portugal','Em 1822, o Brasil declarou sua separação política de Portugal.'),
+        q('Por que diferentes fontes históricas devem ser comparadas?',null,['Para analisar perspectivas e verificar informações','Para escolher a mais bonita','Para apagar versões diferentes','Para evitar perguntas'],'Para analisar perspectivas e verificar informações','A comparação ajuda a perceber contextos, interesses e diferenças entre relatos.')],
       geography: [
         q('O que as linhas imaginárias de latitude medem?', null, ['A distância angular ao norte ou ao sul da Linha do Equador','A altitude dos edifícios','A profundidade dos oceanos','A distância entre cidades por estrada'], 'A distância angular ao norte ou ao sul da Linha do Equador', 'A latitude varia de 0° no Equador até 90° nos polos.', 'geography'),
         q('Qual é a diferença entre tempo atmosférico e clima?', null, ['Tempo é condição momentânea; clima é padrão observado por longos períodos','São exatamente a mesma coisa','Clima muda a cada minuto e tempo nunca muda','Tempo só existe no verão'], 'Tempo é condição momentânea; clima é padrão observado por longos períodos', 'O tempo descreve condições atuais; o clima considera padrões de muitos anos.', 'geography'),
         q('Para que serve a escala de um mapa?', null, ['Relacionar distâncias no mapa com distâncias reais','Indicar a temperatura do local','Mostrar apenas as fronteiras','Medir a altura das montanhas diretamente'], 'Relacionar distâncias no mapa com distâncias reais', 'A escala informa quanto uma distância representada corresponde na realidade.', 'geography'),
         q('Qual processo descreve o crescimento da população urbana e das cidades?', null, ['Urbanização','Erosão','Fotossíntese','Condensação'], 'Urbanização', 'Urbanização é o processo de expansão da população e das atividades urbanas.', 'geography'),
         q('Qual coordenada geográfica indica posições a leste ou oeste do Meridiano de Greenwich?', null, ['Longitude','Latitude','Altitude','Profundidade'], 'Longitude', 'A longitude é medida a leste ou oeste do meridiano de referência.', 'geography')
-      ],
+      ,
+        q('Qual linha imaginária divide a Terra em hemisférios Norte e Sul?',null,['Linha do Equador','Meridiano de Greenwich','Trópico de Câncer','Círculo Polar Ártico'],'Linha do Equador','A Linha do Equador divide a Terra em hemisférios Norte e Sul.'),
+        q('O que é densidade demográfica?',null,['Número de habitantes por área','Total de rios de uma região','Quantidade de chuva por ano','Altura média das montanhas'],'Número de habitantes por área','A densidade demográfica relaciona população e área territorial.'),
+        q('Qual bioma brasileiro é conhecido por sua grande biodiversidade e floresta equatorial?',null,['Amazônia','Pampa','Caatinga','Pantanal'],'Amazônia','A Amazônia abriga enorme diversidade de espécies e ecossistemas.')],
       english: [
         q('Complete: “She ____ to school every day.”', null, ['goes','go','going','gone'], 'goes', 'No presente simples, he, she e it geralmente recebem -s ou -es no verbo.', 'english'),
         q('Qual é o passado simples do verbo “GO”?', null, ['WENT','GOES','GOING','GONE'], 'WENT', 'WENT é a forma do passado simples de GO.', 'english'),
         q('O que significa “I have been studying”?', null, ['Eu tenho estudado','Eu estudarei amanhã','Eu nunca estudei','Eu estava dormindo'], 'Eu tenho estudado', 'A estrutura have been + verbo com -ing expressa uma ação iniciada no passado e relacionada ao presente.', 'english'),
         q('Qual opção completa corretamente: “There ____ two books on the table.”', null, ['are','is','am','be'], 'are', 'Usamos THERE ARE com substantivos no plural.', 'english'),
         q('Qual é o comparativo correto de “GOOD”?', null, ['BETTER','GOODER','MORE GOOD','BEST'], 'BETTER', 'GOOD é irregular: seu comparativo é BETTER.', 'english')
-      ]
+      ,
+        q('Complete: “She ___ to school every day.”',null,['go','goes','going','gone'],'goes','Na terceira pessoa do singular do simple present, usamos goes.'),
+        q('Qual é o passado de “write”?',null,['Wrote','Written','Writing','Writes'],'Wrote','Wrote é o simple past de write.'),
+        q('O que significa “environment”?',null,['Meio ambiente','Entretenimento','Equipamento','Encontro'],'Meio ambiente','Environment significa meio ambiente.')]
     }
   };
   function q(question, context, options, answer, explanation, visual=null){ return {question,context,options,answer,explanation,visual}; }
@@ -566,6 +620,7 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
   let selectedAge = state.age || '7-9';
   let selectedAvatar = state.avatar || '🧑‍🚀';
   let activeZone = 'math';
+  let teacherAccessGranted = false;
   let currentQuestions = [];
   let questionIndex = 0;
   let correctCount = 0;
@@ -826,17 +881,20 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
     try{const saved=JSON.parse(localStorage.getItem(TEACHER_ROOM_STORAGE)||'null');return saved&&saved.code&&saved.teacherToken?saved:null;}catch(e){return null;}
   }
   function openTeacherEntry(){
+    if(!teacherAccessGranted)return;
     const saved=readSavedTeacherRoom();
     if(saved){currentTeacherRoom=saved;openTeacherRoomScreen();return;}
     showRoleGate('teacherCreatePanel');
   }
   function setupRoleEntry(){
     showRoleGate('roleChoice');
-    $('chooseTeacher').addEventListener('click',()=>showRoleGate('teacherCreatePanel'));
-    $('chooseStudent').addEventListener('click',()=>showRoleGate('studentJoinPanel'));
+    teacherAccessGranted=false;$('openTeacher').hidden=true;
+    $('chooseTeacher').addEventListener('click',()=>{teacherAccessGranted=true;$('openTeacher').hidden=false;showRoleGate('teacherCreatePanel');});
+    $('chooseStudent').addEventListener('click',()=>{teacherAccessGranted=false;$('openTeacher').hidden=true;showRoleGate('studentJoinPanel');});
     $('backFromTeacher').addEventListener('click',()=>showRoleGate('roleChoice'));
     $('backFromStudent').addEventListener('click',()=>showRoleGate('roleChoice'));
     $('individualMode').addEventListener('click',()=>{
+      teacherAccessGranted=false;$('openTeacher').hidden=true;
       $('roleGate').style.display='none';
       let hasSave=false;try{hasSave=!!(localStorage.getItem(SAVE_KEY)||localStorage.getItem(OLD_SAVE_KEY));}catch(e){}
       if(hasSave){closeWelcome();showWorld();}else openWelcome(false);
@@ -939,8 +997,7 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
       setRoleMessage('teacherRoomMessage','Atividade iniciada! As perguntas já apareceram para os alunos.');refreshTeacherRoom();
     }catch(error){setRoleMessage('teacherRoomMessage',error.message);}
   }
-  async function controlSharedActivity(action){
-    if(!currentTeacherRoom)return;
+  async function controlSharedActivity(action){    if(!currentTeacherRoom)return;
     const mapped=action==='pause'&&$('pauseRoomActivity').textContent.includes('Retomar')?'resume':action;
     try{
       await classroomRequest('/api/classrooms/control',{method:'POST',body:JSON.stringify({code:currentTeacherRoom.code,teacherToken:currentTeacherRoom.teacherToken,action:mapped})});
@@ -997,7 +1054,8 @@ h1{font-size:clamp(27px,4vw,41px);line-height:1.06;margin:0 0 10px;letter-spacin
   function openStudentRoomScreen(){
     if(!currentStudentRoom)return;
     $('roleGate').style.display='none';$('teacherRoomScreen').style.display='none';$('studentRoomScreen').style.display='block';
-    $('studentRoomGreeting').textContent=currentStudentRoom.name;    $('studentRoomSubtitle').textContent='Sala '+currentStudentRoom.code+' · Professor(a): '+(currentStudentRoom.teacherName||'sua turma');
+    $('studentRoomGreeting').textContent=currentStudentRoom.name;
+    $('studentRoomSubtitle').textContent='Sala '+currentStudentRoom.code+' · Professor(a): '+(currentStudentRoom.teacherName||'sua turma');
     lastStudentRoomRenderKey='';refreshStudentRoom();stopRoomPolling();roomPollTimer=setInterval(refreshStudentRoom,1700);
   }
   async function refreshStudentRoom(){
